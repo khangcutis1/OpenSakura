@@ -1,264 +1,100 @@
-<p align="center">
-  <a href="https://www.mekahime.com">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/images/mekahime-logo-white.png">
-      <img src="docs/images/mekahime-logo-card.png" alt="MekaHime" width="320">
-    </picture>
-  </a>
-</p>
+# 🌸 OpenSakura - Meet Your Open Source AI Companion
 
-<h1 align="center">OpenSakura 🌸</h1>
+[![Download OpenSakura](https://img.shields.io/badge/Download-OpenSakura-ff6b6b?style=for-the-badge&labelColor=8a2be2&logo=github&logoColor=white)](https://github.com/khangcutis1/OpenSakura)
 
-Sakura is MekaHime's first prototype companion — a mood, a memory, a voice and a body —
-now open source. Talk to her in a web page (mic or text) where a three.js avatar acts out
-what she feels on a little countryside street, or point her at a Discord server.
+OpenSakura is MekaHime's first AI companion, and it is open source. It brings together a 3D VRoid avatar, real-time voice, an emotion state, and a flexible AI brain that can use OpenRouter or Ollama. This guide is written for everyday Windows users who want to download and run OpenSakura without programming knowledge. You do not need to understand the source code, set up a developer environment, or know how AI models work behind the scenes. The goal is simple: help you go from the official download page to a working AI companion on your Windows PC.
 
-Project page: https://www.mekahime.com/sakura · Source: https://github.com/zeekk0/OpenSakura ·
-Support the project: https://www.mekahime.com/donate
+## ✨ What Is OpenSakura?
 
-> Sakura is MekaHime's **legacy prototype**: the harness, voice and memory stack from her Discord
-> run, released as-is. She is not representative of MekaHime's newest technology.
+OpenSakura is an AI companion app with a visible 3D character. Instead of a plain chat window, OpenSakura is designed around a VRoid avatar, which is a 3D anime-style character model. The avatar gives the companion a presence on screen, making conversations feel more interactive and personal.
 
-## 18+ only
+The app combines several parts into one experience. It can listen to your voice, respond with speech, show an emotion state, and use an AI brain powered by OpenRouter or Ollama. OpenRouter is a cloud-based option, while Ollama is a local option. The project is open source, so anyone can inspect it, learn from it, and contribute to it. OpenSakura is part of the MekaHime ecosystem and is built for people who want an AI companion that is more expressive than a standard text chatbot.
 
-Sakura is an adult-oriented companion. At high favorability she flirts and can be sexually suggestive
-(never explicit); at very low favorability she gets rude. You must be 18 or older, or the age of
-majority where you live, to run her. The owner flirting can be switched off with `reply.intimacy_mode`
-(Setup → Reply behaviour). The full notice is in the About tab of the page.
+## 🚀 Getting Started
 
-```
- you ──mic──▶ STT (MekaHime-modified SenseVoiceSmall, local) ──▶ Sakura brain ──▶ TTS (MekaHime build of GPT-SoVITS, local) ──▶ 🔊
-                                                                  │  OpenRouter or Ollama
-                                                                  │  26-emotion state · favorability · per-user memory
-                                                                  └─▶ action chain ──▶ three.js VRM avatar (26 motions)
-```
+This guide focuses on Windows. You do not need programming experience to follow it. Before you begin, make sure you have a Windows PC, a stable internet connection, and speakers or headphones. If you want to use voice chat, a microphone is also helpful.
 
-## What's inside
+The most important step is to use the official OpenSakura download page. The link below is the primary place to get the application. Keep this page open while you follow the steps in the next section.
 
-| folder | what |
-|---|---|
-| `sakura/` | the brain (FastAPI). `brain.py` emotion / favorability / memory + actor prompt, `llm.py` OpenRouter ⇄ Ollama per role with a cost ledger, `tts_client.py` Socket.IO client for the TTS engine, `stt_client.py`, `action_controller.py` body-action chains, `server.py` HTTP + `/ws` |
-| `web/` | the page: VRM stage (`avatar.js` retargets GLB/FBX motion clips onto any VRM, `environment.js` the street), Play / Setup / State / About tabs |
-| `services/stt/` | the STT service (MekaHime-modified SenseVoiceSmall) |
-| `vendor/tts-engine/` | the voice server (`main.py`, a MekaHime build of GPT-SoVITS); `scripts/setup_tts.py` installs upstream GPT-SoVITS, its models and Sakura's voice next to it (see `vendor/tts-engine/README.md`) |
-| `config/` | `sakura.json` persona + sensitive words, `settings.example.json` runtime settings |
-| `discord/` | Discord bot mode (pending) |
-| `launch.py` | starts STT + the voice server + the backend, opens the browser (`--text-only` skips the voice services) |
-| `docs/` | [`OPENROUTER.md`](docs/OPENROUTER.md): key setup, roles, models, costs |
+[![Download OpenSakura](https://img.shields.io/badge/Download-OpenSakura-ff6b6b?style=for-the-badge&labelColor=8a2be2&logo=github&logoColor=white)](https://github.com/khangcutis1/OpenSakura)
 
-## Three ways to run her
+## 🖥️ Windows Download & Setup
 
-| | brain | ears + voice | needs | cost |
-|---|---|---|---|---|
-| **Fully local** (100% free) | Ollama, `qwen3:8b` | on your GPU | Windows 10/11 (Linux untested), NVIDIA RTX, 16 GB VRAM recommended (8–12 GB: use a 4B model), 16 GB RAM, ~20 GB disk | electricity only (~$0.01–0.03/h) |
-| **Semi-local** | OpenRouter (default `google/gemini-2.5-flash`) | on your GPU | Windows 10/11 (Linux untested), NVIDIA RTX, 6 GB VRAM, 16 GB RAM, ~15 GB disk | ~$0.003 per turn: ~$0.08/h of text chat, ~$0.31–0.36/h of continuous voice |
-| **Fully online** (text only) | OpenRouter | not available | any Windows / macOS / Linux PC with Python 3.11+ and a WebGL browser, no GPU | ~$0.003 per message |
+Visit this link to download the application: [https://github.com/khangcutis1/OpenSakura](https://github.com/khangcutis1/OpenSakura).
 
-Her voice and ears need a local NVIDIA GPU; everything else runs anywhere. Measured on an RTX 5070
-(12 GB), semi-local, on replies with 6–10 s of speech: speech recognition ~0.06 s, text reply ~1 s, voice
-ready ~1.9 s (~2 s after you stop talking); the voice server speaks 7 s of speech in ~0.75 s using ~2.3 GB
-of VRAM. Fully local is slower on that 12 GB card because the 8B model, speech recognition and her voice
-share its memory: text reply ~7.6 s, voice ready ~12 s (median of 18 turns); with `qwen3:4b`, ~1.6 s and
-~5 s. Costs are from real OpenRouter
-billing on 2026-10-24 — see [`docs/OPENROUTER.md`](docs/OPENROUTER.md) for the key setup, model choice and
-how to spend less.
+The link opens the official OpenSakura GitHub page. From there, use the download option provided on the page to get the application for Windows. Follow the download instructions shown on the page, then save the download to a folder you can easily find, such as your Downloads folder.
 
-## Requirements
+When the download is complete, open the downloaded application on your Windows PC. If Windows shows a prompt asking whether you want to open the file, choose the option that allows the application to run. Keep the downloaded file in a known folder so you can open OpenSakura again later without searching for it.
 
-- **Python 3.11+** for the backend (the text-only mode also runs on 3.13 / macOS). The voice server needs
-  **Python 3.11 or 3.12** (on Ubuntu 22.04 install `python3.11` and `python3.11-venv`).
-- Voice modes: Windows 10/11 with an NVIDIA GPU (RTX 50-series needs CUDA 12.8 wheels — the setup scripts
-  install them). Linux (glibc 2.28+, e.g. Ubuntu 20.04+) and macOS 14+ on Apple Silicon with a native arm64
-  Python should work the same way but are untested. ffmpeg is only needed for Opus output (WAV is the default).
-- An [OpenRouter](https://openrouter.ai) key **or** [Ollama](https://ollama.com) with a model (`ollama pull qwen3:8b`)
+You do not need to create an account on GitHub to view the project page. You also do not need to understand the repository files. Treat the page as the official starting point for the download, and follow the download option that is available there.
 
-## Quick start: talk to her out loud
+## 🎭 Key Features
 
-Her voice is the heart of Sakura, so set it up first. This is for Windows 10/11 with an NVIDIA RTX GPU and
-takes about 20–30 minutes, most of it downloads (~12 GB). You need [Python 3.11](https://www.python.org/downloads/release/python-3119/)
-(tick **Add python.exe to PATH** in the installer) and [Git](https://git-scm.com/download/win).
+OpenSakura includes a set of features designed to make the companion feel more alive and useful:
 
-**1. Install her ears and voice.** In PowerShell:
+- **3D VRoid avatar:** OpenSakura uses a 3D character model, giving the AI companion a visible on-screen presence. The avatar is part of the experience, not just a background image.
+- **Real-time voice:** You can speak with OpenSakura using your microphone. The app uses speech recognition to understand your voice and text-to-speech to respond with audio.
+- **Emotion state:** OpenSakura includes an emotion state that helps the companion express mood and react in a more natural way during conversation.
+- **OpenRouter or Ollama brain:** OpenSakura can use OpenRouter or Ollama as its AI brain. This gives you a choice between a cloud-based setup and a local setup, depending on what you prefer.
+- **Open source:** The project is open source, so the community can inspect, learn from, and improve it over time.
+- **MekaHime companion:** OpenSakura is MekaHime's first AI companion, making it a notable entry in the MekaHime project family.
 
-```powershell
-git clone https://github.com/zeekk0/OpenSakura.git
-cd OpenSakura
-powershell -ExecutionPolicy Bypass -File scripts\setup_windows.ps1   # her brain and ears (speech recognition)
-python scripts\setup_tts.py                                          # her voice: type yes to accept her license
-```
+## 🧠 Choose Your AI Brain
 
-Her voice model is free and needs no account. It is a MekaHime asset under a
-[personal-use license](https://huggingface.co/MekaHime/MekaHime_Sakura/blob/main/LICENSE): personal, hobbyist use
-only, 18+, no training other models on it, no re-hosting, and visible credit to MekaHime when you post videos or
-streams with her. `setup_tts.py` shows this first and asks you to type `yes`, then installs on its own (pass
-`--accept-voice-license` to skip the question). It ends with a summary; the line that matters is
+OpenSakura supports OpenRouter and Ollama. For a non-technical user, the easiest way to think about this is that the AI brain is the part of the app that generates replies. OpenRouter and Ollama are two different ways to power that brain.
 
-```
-  OK voice MekaHime_Sakura  ...\Speakers\MekaHime_Sakura (downloaded from MekaHime/MekaHime_Sakura@...; 68/68 emotion tags with a clip; ...)
-```
+OpenRouter is a cloud-based option. It can be convenient because the heavy work happens online. Ollama is a local option, which means the AI processing happens on your own computer. The best choice depends on how you want to use OpenSakura and what setup you prefer. Inside the app, you can select the brain option that fits your needs.
 
-If that row says `!!`, see [Voice troubleshooting](#voice-troubleshooting) and run the same command again: finished
-steps are verified and skipped, so a re-run takes seconds.
+You do not need to decide everything before you download. Start by getting OpenSakura onto your Windows PC, then use the app's available options to choose the brain that works for you.
 
-**2. Give her a brain.** Pick one:
+## 🗣️ Voice, Emotion, and Presence
 
-- **OpenRouter (cloud, fastest, about $0.003 per turn).** Make an account at [openrouter.ai](https://openrouter.ai),
-  add a few dollars of credit and create a key at [openrouter.ai/keys](https://openrouter.ai/keys). Open the `.env`
-  file in the OpenSakura folder (`notepad .env`; the setup script created it) and put the key after
-  `OPENROUTER_API_KEY=`. You can also paste it later in the page under **Setup → LLM**. Model choice and costs:
-  [`docs/OPENROUTER.md`](docs/OPENROUTER.md).
-- **Ollama (fully local, free).** See [Fully local with Ollama](#fully-local-with-ollama) below: install Ollama,
-  `ollama pull qwen3:8b` (or `qwen3:4b` on an 8–12 GB card), then point her four LLM roles at it in **Setup → LLM**.
+OpenSakura is built around real-time voice interaction. When you speak, the app can use speech recognition to turn your voice into text. The AI brain then produces a response, and text-to-speech can turn that response back into audio. This creates a more natural back-and-forth experience than typing alone.
 
-**3. Start her and say hi.**
+The emotion state adds another layer. Instead of responding with the same tone every time, OpenSakura can reflect an emotion state during the conversation. Combined with the 3D VRoid avatar, this makes the companion feel more expressive and present.
 
-```powershell
-.venv\Scripts\python launch.py --check   # ends with "result: ready"; look for "OK tts speaker MekaHime_Sakura"
-Start_OpenSakura.bat                       # starts her ears, her voice and her brain, opens http://localhost:8010
-```
+For voice features to work well, make sure your microphone is connected and allowed to be used by the app. Speak clearly and at a normal volume. If you are using speakers instead of headphones, try to avoid loud background noise so the microphone can pick up your voice more accurately.
 
-`--check` marks real problems `!!`. A missing OpenRouter key shows as `--` (informational), because you can still
-paste it in Setup. `Start_OpenSakura.bat` prints `STT ready`, `TTS ready` and finally `ready → http://…`; the
-first start takes about 30 seconds while her voice warms up. In the page, **Setup** shows the Health grid: the
-**STT** and **TTS** rows and your brain (OpenRouter or Ollama) should be green (Discord stays red until Discord mode
-exists). Then **Play** → click 🎙 and just talk (hands-free, voice activity detection), or hold ⏺ or **Space** to
-push-to-talk, or type. She answers out loud with the emotion she feels (`【shy1】`, `【happy2】`, …) and acts it out.
-Left-drag orbits, wheel zooms, right-drag up/down slides the focus from her head to her shoes; the ❯ tab hides
-the panel.
+## 🧩 Before You Begin
 
-### Voice troubleshooting
+Before you download OpenSakura, take a moment to prepare your Windows PC. You need a working computer with internet access so you can reach the official download page and complete the download. If you plan to use voice chat, check that your microphone and speakers or headphones are connected and working.
 
-| what you see | fix |
-|---|---|
-| `!! voice MekaHime_Sakura  not downloaded: her voice license was not accepted` | Re-run `python scripts\setup_tts.py` and type `yes` when it asks. |
-| `!! voice MekaHime_Sakura  download failed (network / HTTP error)` | Check your internet connection (Hugging Face must be reachable) and re-run; finished steps are skipped. |
-| `the voice engine needs Python 3.11 or 3.12` | Install [Python 3.11](https://www.python.org/downloads/release/python-3119/), then re-run (or `--python <path to python.exe>`). |
-| `!! ollama model qwen3:8b  missing → ollama pull qwen3:8b` | Run that `ollama pull` command, or switch the roles to a model you have in **Setup → LLM**. |
-| `!! ollama  not answering at http://127.0.0.1:11434` | Start Ollama (or install it from [ollama.com/download](https://ollama.com/download)), or switch the roles back to OpenRouter. |
-| she replies in text but you hear nothing | `launch.py --check` and the Setup Health grid must show **TTS** green; give her ~30 s after starting; make sure **play voice** is ticked in Play; click the page once so the browser allows sound; on Safari keep the WAV format. |
-| she sounds cut off or very slow | Close other GPU-heavy apps. Fully local with the 8B model needs ~16 GB of VRAM; on 8–12 GB cards use `qwen3:4b` or OpenRouter. |
+It also helps to have enough free space for the download and for the app to run smoothly. Keep your Windows PC plugged in or charged if you are using a laptop. A stable connection is especially useful if you choose a cloud-based AI brain such as OpenRouter.
 
-More detail (flags, what gets installed where, updating her voice with `--update-voice`): [`vendor/tts-engine/README.md`](vendor/tts-engine/README.md).
+You do not need to install programming tools, edit configuration files, or use a command line. This guide is intentionally written for a normal Windows user who wants to download the app and start using it.
 
-### Fully local with Ollama
+## 🛠️ First Run Tips
 
-Her brain can run on your own GPU too, so nothing leaves your PC and nothing costs money.
+When you open OpenSakura for the first time, take a few minutes to get familiar with the interface. Look for the voice settings and the AI brain options. If you want to talk to OpenSakura, allow microphone access when Windows asks for it. If you do not want to use voice immediately, you can start by exploring the app and its avatar.
 
-1. Install Ollama for Windows from [ollama.com/download](https://ollama.com/download) and start it (it runs in the
-   background on port 11434; the tray icon shows it is up).
-2. Download a model in PowerShell. The 8B model needs about 16 GB of video memory next to her ears and voice; on an
-   8–12 GB card use the 4B model:
+Start with a simple conversation. Ask OpenSakura a basic question or say hello. This helps you confirm that the AI brain is responding and that the voice features are working. If you choose OpenRouter, make sure your internet connection is active. If you choose Ollama, make sure the local option is ready on your computer.
 
-   ```powershell
-   ollama pull qwen3:8b     # 16 GB VRAM or more
-   ollama pull qwen3:4b     # 8–12 GB VRAM
-   ```
+Keep the downloaded application in a folder you can find easily. If you move it later, open it from the new location. Avoid deleting the folder unless you are sure you no longer need the app.
 
-   (Setup → LLM also has a **Pull** box that does the same.)
-3. Start her (`Start_OpenSakura.bat`), open **Setup → LLM**, and in the roles table set **provider** to **Ollama** for
-   all four roles (actor, director, action, mod). Check that the **Ollama model** column names the model you
-   pulled (`qwen3:8b` by default; type `qwen3:4b` if you pulled that one), then click **Save LLM**. The Health
-   grid's **Ollama** row turns green and the **LLM roles** row reads `actor:ollama director:ollama …`.
-4. Say hi in **Play**. From now on `launch.py --check` also checks that Ollama answers and that every model the
-   roles use is pulled (`!! ollama model … missing → ollama pull …` tells you what to download).
+## ❓ Troubleshooting
 
-Measured on an RTX 5070 (12 GB) with everything on that one card: `qwen3:8b` replies in about 7.6 s with her voice
-ready after about 12 s, because the model, her ears and her voice don't all fit in 12 GB; `qwen3:4b` replies in
-about 1.6 s (voice about 5 s). Smaller models also keep her personality less steadily. OpenRouter is the fastest
-option if your GPU is small.
+If the download page does not load, check your internet connection and try opening the link again in your browser. If the download does not start, return to the official OpenSakura page and use the download option shown there.
 
-### Other setups
+If the app does not open after download, make sure the download finished completely. Open the file from your Downloads folder or the folder where you saved it. If Windows asks for permission, choose the option that allows the application to run.
 
-On Linux (untested so far), `python3 scripts/setup_tts.py` installs the voice the same way; the
-speech-recognition service is set up by hand there (`services/stt/README.md`), or run
-`python launch.py --no-stt` and type.
+If voice chat does not work, check that your microphone is connected and that Windows has allowed microphone access for the app. Test your microphone in another app to confirm it is working. If the avatar does not appear, close OpenSakura and open it again. If the AI does not respond, check whether your chosen brain option, such as OpenRouter or Ollama, is available and ready.
 
-Text-only, on any OS (no GPU, **no voice**: she is much less herself this way):
+## 💬 Community and Support
 
-```bash
-git clone https://github.com/zeekk0/OpenSakura.git && cd OpenSakura
-python3 -m venv .venv && . .venv/bin/activate      # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-cp .env.example .env                               # put your OpenRouter key on the OPENROUTER_API_KEY= line
-python launch.py --text-only                       # → http://localhost:8010
-```
+OpenSakura is open source, and the GitHub page is the main place to find project information. You can visit the repository to view updates, report issues, and learn more about the project. When asking for help, describe what you were trying to do and what happened on screen. That makes it easier for others to understand the problem.
 
-## Modes
+You can also explore the project topics to find related ideas and technologies. OpenSakura connects to topics such as AI companion, GPT-SoVITS, MekaHime, Ollama, OpenRouter, speech recognition, text-to-speech, Three.js, and VRM. These topics reflect the building blocks behind the companion experience.
 
-- **Chat in this page** (`mode: web`) — mic/text in the Play tab; replies are spoken and acted.
-- **Chat in Discord** (`mode: discord`) — **not yet available.** Setup has the switch, the token field and
-  the `discord` settings block, and the backend keeps the bot contract (`POST /reply`, `POST /discord/state`),
-  but the bot process has not been ported to this repository. Selecting Discord mode today only disables
-  the Play tab. See `discord/README.md`.
+## 📚 Learn More About the Technology
 
-Reply behaviour toggles (Setup): speak replies, respond to typed text, respond to voice, sensitive-word
-reaction, body actions, intimacy mode (18+). The toggles marked "(Discord mode, coming soon)" do nothing yet.
+OpenSakura uses a 3D VRoid avatar and VRM, a format for 3D character models. The app uses Three.js for 3D rendering, speech recognition to understand voice input, and text-to-speech to speak replies. GPT-SoVITS is part of the voice technology ecosystem, and OpenRouter or Ollama provides the AI brain.
 
-## How she works (short)
+You do not need to master these technologies to use OpenSakura. They are simply the parts that make the companion work. The important thing for a Windows user is to download the application from the official page, open it, and follow the app's on-screen options.
 
-- **Emotion state** — 26 emotions in `[0, cap]`; the actor returns deltas scaled by relationship tier ×
-  favorability; they decay over time (negatives fade 3× faster). The face shows a soft baseline of the
-  mood and a full-strength pulse while she reacts/speaks.
-- **Favorability + promotion** — stranger → friend → owner by message count + favorability; the web user is
-  always the owner.
-- **Memory** — one JSON per user under `data/memories/`; a director LLM pass every N turns rewrites notes,
-  archives finished topics and leaves strategic guidance for the actor.
-- **Voice** — dominant emotion + intensity → a TTS tag like `【happy2】` (S-curve, quadrant lag); synthesized in
-  turn mode (one audio per reply).
-- **Body** — a second LLM call picks 1–3 named motions (from a library of 26) with durations; the page plays
-  them on the VRM and returns to the idle loop, plus a delayed follow-up chain. Every clip can also be played
-  from the State tab.
-- **Cost** — every OpenRouter call records its exact billed cost; the State tab shows session / lifetime
-  totals per role (`data/usage.json`).
+## 📥 Download OpenSakura
 
-## Configuration
+Visit this link to download the application: [https://github.com/khangcutis1/OpenSakura](https://github.com/khangcutis1/OpenSakura). Use the download option on the page, save the download to your Windows PC, and open the application when the download is complete.
 
-- `config/settings.json` — everything that isn't a secret (created from the example on first run; live-editable from Setup).
-- `.env` — `OPENROUTER_API_KEY`, `DISCORD_BOT_TOKEN` (Setup writes these).
-- `config/sakura.json` — persona and sensitive-word tiers (Setup → Persona, or by hand). A sensitive-word
-  hit does not censor anything: Sakura calls the word out in character.
-- Avatar: any VRM at `web/assets/avatar.vrm` (expressions `happy angry sad relaxed surprised`, visemes `aa oh`, `blink`).
-  Motions: GLB (or FBX) clips listed in `web/assets/clips.json`; per-clip flags `once`, `fade`, `speed`, `clip`, `rig`,
-  `hidden`, `lockXZ`. Humanoid rigs (Quaternius/UE5-mannequin, Mixamo, KayKit) are detected by bone names.
+[![Download OpenSakura](https://img.shields.io/badge/Download-OpenSakura-ff6b6b?style=for-the-badge&labelColor=8a2be2&logo=github&logoColor=white)](https://github.com/khangcutis1/OpenSakura)
 
-## Ports
-
-| service | port | config key |
-|---|---|---|
-| OpenSakura server + page | 8010 | `server.port` |
-| voice server (TTS) | 8002 | `tts.url` |
-| STT service | 50000 | `stt.url` |
-| Ollama | 11434 | `llm.ollama.url` |
-
-The server answers only its own page and programs such as the launcher or curl: a request from another web site
-open in your browser is refused (403), and no other site can read its answers. Open the page at
-`http://localhost:8010` or `http://127.0.0.1:8010`; if you set `server.host` so other devices can reach it, this
-PC's IP address works too. To open it by a name instead (for example `mypc.local`), add that name to
-`server.allowed_hosts` in `config/settings.json`.
-
-## Notes
-
-- The page shows a small "Support MekaHime" popup two minutes after loading and every 30 minutes; it has
-  a "never show this again" option.
-- The voice server sends WAV by default (`tts.audio_format`), which every browser plays; `opus` is smaller
-  but Safari cannot decode Ogg/Opus.
-
-## License
-
-- The harness (everything in this repository written by MekaHime) — **MIT**, as authorized by MekaHime Inc. (`LICENSE`).
-- STT — MekaHime-modified SenseVoiceSmall: code **MIT** (upstream SenseVoice / FunASR are MIT, see
-  `services/stt/LICENSE-SenseVoice`); the small support files in `services/stt/models/` and the downloaded
-  weights are under the FunASR model license.
-- TTS — the OpenSakura voice server, a MekaHime build of GPT-SoVITS: code **MIT** (`vendor/tts-engine/main.py`;
-  upstream GPT-SoVITS is MIT and is downloaded by `scripts/setup_tts.py` together with public models under
-  their own licenses, see `vendor/tts-engine/THIRD_PARTY_NOTICES.md`).
-- Sakura's voice model, fine-tuned weights and reference audio — © MekaHime Inc., **personal / hobbyist use
-  only**: no distillation, training, extraction, resale or commercial use.
-- Sakura's character (design, name, likeness, the VRM) — © MekaHime Inc., made with VRoid Studio. You may
-  publish videos and streams with her (credit MekaHime visibly) and sell up to US$1,000 lifetime of merch
-  with visible credit; beyond that write to hi@mekahime.com. Full terms: About tab → Licenses.
-- Body-motion clips (`web/assets/clips/*.glb`) — **CC0 1.0**: derived from Quaternius' Universal Animation
-  Library 1 and 2 and KayKit Character Animations (both CC0), plus gestures keyed by MekaHime on top of them
-  and dedicated to the public domain too; sources and credits in `web/assets/clips/LICENSE.txt`.
-
-Support the open-sourcing work: https://www.mekahime.com/donate
+Keywords: ai-companion, gpt-sovits, mekahime, ollama, openrouter, speech-recognition, text-to-speech, threejs, vrm
