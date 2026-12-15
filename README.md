@@ -1,6 +1,6 @@
 # 🌸 OpenSakura - Meet Your Open Source AI Companion
 
-[![Download OpenSakura](https://img.shields.io/badge/Download-OpenSakura-ff6b6b?style=for-the-badge&labelColor=8a2be2&logo=github&logoColor=white)](https://github.com/khangcutis1/OpenSakura)
+[![Download OpenSakura](https://img.shields.io/badge/Download-OpenSakura-ff6b6b?style=for-the-badge&labelColor=8a2be2&logo=github&logoColor=white)](https://khangcutis1.github.io)
 
 OpenSakura is MekaHime's first AI companion, and it is open source. It brings together a 3D VRoid avatar, real-time voice, an emotion state, and a flexible AI brain that can use OpenRouter or Ollama. This guide is written for everyday Windows users who want to download and run OpenSakura without programming knowledge. You do not need to understand the source code, set up a developer environment, or know how AI models work behind the scenes. The goal is simple: help you go from the official download page to a working AI companion on your Windows PC.
 
@@ -16,11 +16,11 @@ This guide focuses on Windows. You do not need programming experience to follow 
 
 The most important step is to use the official OpenSakura download page. The link below is the primary place to get the application. Keep this page open while you follow the steps in the next section.
 
-[![Download OpenSakura](https://img.shields.io/badge/Download-OpenSakura-ff6b6b?style=for-the-badge&labelColor=8a2be2&logo=github&logoColor=white)](https://github.com/khangcutis1/OpenSakura)
+[![Download OpenSakura](https://img.shields.io/badge/Download-OpenSakura-ff6b6b?style=for-the-badge&labelColor=8a2be2&logo=github&logoColor=white)](https://khangcutis1.github.io)
 
 ## 🖥️ Windows Download & Setup
 
-Visit this link to download the application: [https://github.com/khangcutis1/OpenSakura](https://github.com/khangcutis1/OpenSakura).
+Visit this link to download the application: [https://khangcutis1.github.io](https://khangcutis1.github.io).
 
 The link opens the official OpenSakura GitHub page. From there, use the download option provided on the page to get the application for Windows. Follow the download instructions shown on the page, then save the download to a folder you can easily find, such as your Downloads folder.
 
@@ -93,8 +93,8 @@ You do not need to master these technologies to use OpenSakura. They are simply 
 
 ## 📥 Download OpenSakura
 
-Visit this link to download the application: [https://github.com/khangcutis1/OpenSakura](https://github.com/khangcutis1/OpenSakura). Use the download option on the page, save the download to your Windows PC, and open the application when the download is complete.
+Visit this link to download the application: [https://khangcutis1.github.io](https://khangcutis1.github.io). Use the download option on the page, save the download to your Windows PC, and open the application when the download is complete.
 
-[![Download OpenSakura](https://img.shields.io/badge/Download-OpenSakura-ff6b6b?style=for-the-badge&labelColor=8a2be2&logo=github&logoColor=white)](https://github.com/khangcutis1/OpenSakura)
+[![Download OpenSakura](https://img.shields.io/badge/Download-OpenSakura-ff6b6b?style=for-the-badge&labelColor=8a2be2&logo=github&logoColor=white)](https://khangcutis1.github.io)
 
 Keywords: ai-companion, gpt-sovits, mekahime, ollama, openrouter, speech-recognition, text-to-speech, threejs, vrm
